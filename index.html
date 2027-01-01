@@ -2,10 +2,10 @@
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="theme-color" content="#4b2f9e"><meta name="apple-mobile-web-app-title" content="三秒猜歌名">
+<meta name="theme-color" content="#4b2f9e"><meta name="apple-mobile-web-app-title" content="五秒猜歌">
 <link rel="apple-touch-icon" href="icon.png"><link rel="icon" href="icon.png">
 <link rel="preload" href="Cubic_11.woff2" as="font" type="font/woff2" crossorigin>
-<title>三秒猜歌名</title>
+<title>五秒猜歌</title>
 <style>
 @font-face{font-family:Cubic;src:url(Cubic_11.woff2);font-display:swap}
 :root{color-scheme:light;--ink:#2b1a4a;--paper:#fff8e8;--main:#ff5f98;--dark:#c22f72;--lite:#ffa6c6;--yel:#ffd84a}
@@ -23,7 +23,7 @@ h1{margin:0;text-align:center;font-weight:400;font-size:55px;line-height:1;lette
 .px{--c:12px;clip-path:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
 .tv{background:var(--ink);padding:4px}
 .tv>div{background:var(--main);padding:10px 10px 8px;box-shadow:inset 0 4px var(--lite),inset 0 -6px var(--dark)}
-.deck{position:relative;overflow:hidden;background:#241447;border:4px solid var(--ink);height:190px}
+.deck{position:relative;overflow:hidden;background:#241447;border:4px solid var(--ink);height:130px}
 .play .deck{height:min(236px,36vh);min-height:208px}
 #player,.deck iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #cover{position:absolute;inset:0;width:100%;height:100%}#cover[hidden]{display:none}
@@ -41,16 +41,18 @@ h1{margin:0;text-align:center;font-weight:400;font-size:55px;line-height:1;lette
 .eras [aria-pressed=true]{--b:var(--main);--bl:var(--lite);--bd:var(--dark);color:#fff}
 .lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.lv .btn{min-height:50px}.lv .btn>span{min-height:42px}
 .lv [aria-pressed=true]{--b:#5fe8b0;--bl:#c8ffe2;--bd:#22a579}.lv [data-k="3"][aria-pressed=true]{--b:#ff5f6f;--bl:#ffb3ba;--bd:#b32342;color:#fff}
+.mode{min-height:54px;font-size:24px}.mode>span{min-height:46px}.mode[aria-pressed=true]{--b:var(--main);--bl:var(--lite);--bd:var(--dark);color:#fff}
 .tip{margin:0;text-align:center;font-size:18px;color:#fff;text-shadow:2px 2px 0 var(--ink),-2px 2px 0 var(--ink),2px -2px 0 var(--ink),-2px -2px 0 var(--ink),0 2px 0 var(--ink),0 -2px 0 var(--ink),2px 0 0 var(--ink),-2px 0 0 var(--ink)}
 .top{display:flex;align-items:center;gap:10px}.top .btn{width:50px;min-height:50px;flex:none}.top .btn>span{min-height:42px;padding:0 0 4px}
-.pips{flex:1;display:flex;gap:3px;background:var(--ink);padding:5px}.pips i{flex:1;height:18px;background:#54407e}.pips .y{background:#5fe8b0;box-shadow:inset 0 4px #c8ffe2}.pips .n{background:#ff5f6f;box-shadow:inset 0 4px #ffb3ba}.pips .c{background:#fff;animation:bk 1s steps(2) infinite}@keyframes bk{50%{opacity:.35}}
+.pips{flex:1;display:flex;gap:3px;background:var(--ink);padding:5px}.pips i{flex:1;height:18px;background:#54407e}.pips .y{background:#5fe8b0;box-shadow:inset 0 4px #c8ffe2}.pips .n{background:#ff5f6f;box-shadow:inset 0 4px #ffb3ba}.pips .h{background:#ffd84a;box-shadow:inset 0 4px #fff3b0}.pips .c{background:#fff;animation:bk 1s steps(2) infinite}@keyframes bk{50%{opacity:.35}}
 #pts{flex:none;background:var(--ink);color:var(--yel);padding:4px 10px;font-size:22px;line-height:28px}
+.hint{min-height:50px;--b:#d9f4ff;--bl:#fff;--bd:#8cc9e6}.hint>span{min-height:42px;font-size:18px}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.opts .btn{min-height:62px}.opts .btn>span{min-height:54px;line-height:1.15;overflow-wrap:anywhere}.opts .long{font-size:17px}
 .ok{--b:#5fe8b0;--bl:#c8ffe2;--bd:#22a579;animation:pop .32s steps(4)}@keyframes pop{50%{transform:scale(1.07)}}.no{--b:#ff8c98;--bl:#ffc9cf;--bd:#c93f58;animation:shk .3s steps(5)}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.dim{--b:#cfc6dd;--bl:#ddd6e8;--bd:#aa9fc0;color:#7b6c98}
 .end .deck{height:130px;min-height:0}.end #bar{display:none}#panel{display:grid;gap:10px}h2{margin:0;font-weight:400;font-size:26px;line-height:1.2;text-align:center}.card p{margin:4px 0 0;text-align:center;font-size:18px}
 .song{font-size:28px;line-height:1.2;text-align:center}
 .grade{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center}.grade b{font-weight:400;font-size:88px;line-height:88px;width:92px;text-align:center;color:var(--main);text-shadow:4px 4px 0 var(--ink)}.grade h2,.grade p{text-align:left}
-#review{margin:10px 0 0;padding:0;list-style:none;max-height:30vh;overflow:auto;font-size:18px}#review li{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;padding:4px 0;border-top:3px dotted #d9c7b0}#review i{width:14px;height:14px;background:#22a579}#review .x{background:#e0455e}#review span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#review small{font-size:16px;color:#7a6690}
+#review{margin:10px 0 0;padding:0;list-style:none;max-height:30vh;overflow:auto;font-size:18px}#review li{display:grid;grid-template-columns:18px 1fr auto;gap:8px;align-items:center;padding:4px 0;border-top:3px dotted #d9c7b0}#review i{width:14px;height:14px;background:#22a579}#review .hf{background:#e9ad1c}#review .x{background:#e0455e}#review span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#review small{font-size:16px;color:#7a6690}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 [hidden]{display:none!important}
@@ -59,23 +61,25 @@ h1{margin:0;text-align:center;font-weight:400;font-size:55px;line-height:1;lette
 </style></head><body>
 <canvas id="scene" aria-hidden="true"></canvas>
 <main id="app">
-<h1 id="logo">三秒猜歌名</h1>
+<h1 id="logo">五秒猜歌</h1>
 <div class="top" id="top" hidden><button class="btn px" id="quit" aria-label="回首頁"><span class="px">←</span></button><div class="pips px" id="pips"></div><div id="pts" class="px"></div></div>
 <div class="tv px"><div class="px"><div class="deck" id="deck"><div id="player"></div><canvas id="cover" aria-hidden="true"></canvas></div><div id="bar"></div></div></div>
 <section id="panel" aria-live="polite"></section>
 </main><canvas id="fx" aria-hidden="true"></canvas>
 <script src="songs.js"></script><script src="art.js"></script>
 <script>{
-const CLIP=3,ROUND=10,LIMIT=8;
+const CLIP=5,HINT=2,REVEAL=7,ROUND=10,LIMIT=8;
 const ERAS=[['all','全部年代'],['70','70 年代'],['80','80 年代'],['90','90 年代'],['00','2000'],['10','2010'],['20','2020']];
-const LV=[[1,'簡單','大家都會唱的歌，四選一'],[2,'困難','進階歌單，選項常是同一位歌手'],[3,'魔王','進階歌單，六選一，限時 8 秒']];
+const LV=[[1,'簡單'],[2,'困難'],[3,'魔王']];
+const MODES=[['name','猜歌名'],['lyric','接歌詞']];
+const TIPS={name:['大家都會唱的歌，四選一','進階歌單，選項常是同一位歌手','進階歌單，六選一，限時 8 秒'],lyric:['熟悉的歌，會先告訴你歌名','進階歌單，會先告訴你歌名','進階歌單，不告訴你歌名']};
 const ERANAME={70:'1970 年代',80:'1980 年代',90:'1990 年代','00':'2000 年代',10:'2010 年代',20:'2020 年代'};
 const $=i=>document.getElementById(i),panel=$('panel'),app=$('app'),deck=$('deck'),cover=$('cover');
-const songs=SONGS.map(([era,title,artist,year,id,start,lv])=>({era,title,artist,year,id,start,lv}));
+const songs=SONGS.map(([era,title,artist,year,id,start,lv,dur])=>({era,title,artist,year,id,start,lv,dur}));
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('gs-'+k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem('gs-'+k,JSON.stringify(v))}catch{}};
 const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-let player,ready=false,failed=false,unlocked=!IOS,era=load('era','all'),lv=load('lv',1),queue=[],spare=[],n=0,score=0,log=[],cur,state='home',timer,watch;
+let player,ready=false,failed=false,unlocked=!IOS,era=load('era','all'),lv=load('lv',1),mode=load('mode','name'),from=0,pts=1,tick,queue=[],spare=[],n=0,score=0,log=[],cur,state='home',timer,watch;
 const st=stage(cover,92,50);
 $('bar').innerHTML='<i></i>'.repeat(12);
 const ring=(p,hot)=>[...$('bar').children].forEach((x,i)=>x.className=p*12>i?'on'+(hot?' hot':''):'');
@@ -85,7 +89,7 @@ const card=(...k)=>{const c=el('div',null,'card px'),d=el('div',null,'px');d.app
 function theme(){const t=THEMES[era],r=document.documentElement.style;r.setProperty('--main',t.main);r.setProperty('--dark',t.dark);r.setProperty('--lite',t.lite);st.key=era;drawScene($('scene'),era)}
 // 畫面切換：home 顯示標題，play 顯示進度列；舞台比例跟著變
 function view(v){const play=v==='play';app.classList.toggle('play',play);app.classList.toggle('end',state==='end');$('logo').hidden=play;$('top').hidden=!play;requestAnimationFrame(()=>{const w=deck.clientWidth,h=deck.clientHeight;if(w&&h){const W=Math.max(92,Math.round(52*w/h));cover.width=W;cover.height=Math.round(W*h/w);st.resize()}});
- if(play){$('pips').innerHTML=queue.map((_,i)=>`<i class="${i<log.length?(log[i][1]?'y':'n'):i===n?'c':''}"></i>`).join('');$('pts').textContent=score+' 分'}}
+ if(play){$('pips').innerHTML=queue.map((_,i)=>`<i class="${i<log.length?(log[i][1]===1?'y':log[i][1]?'h':'n'):i===n?'c':''}"></i>`).join('');$('pts').textContent=score+' 分'}}
 // 簡單的 8 位元音效
 let ac;const beep=(seq,type='square')=>{try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume();let t=ac.currentTime;for(const [f,d] of seq){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.05,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+d);t+=d*.8}}catch{}};
 // 像素彩紙
@@ -93,47 +97,68 @@ function confetti(k=60){if(matchMedia('(prefers-reduced-motion:reduce)').matches
  const p=Array.from({length:k},(_,i)=>({x:c.width/2,y:c.height*.35,a:(Math.random()-.5)*3.4,b:-1-Math.random()*2.6,c:col[i%5],w:1+(Math.random()*2|0)}));let f=0;
  (function go(){g.clearRect(0,0,c.width,c.height);for(const q of p){q.x+=q.a;q.y+=q.b;q.b+=.09;g.fillStyle=q.c;g.fillRect(q.x|0,q.y|0,q.w,(f>>2)%2?1:2)}if(f++<110)requestAnimationFrame(go);else g.clearRect(0,0,c.width,c.height)})()}
 const inEra=s=>era==='all'||s.era===era;
-function pool(){const a=songs.filter(s=>inEra(s)&&s.lv===(lv===1?1:2)),seen=load('seen',[]),k=s=>{const i=seen.indexOf(s.id);return i<0?-1:i};
+function pool(){const a=songs.filter(s=>inEra(s)&&s.lv===(lv===1?1:2)),seen=load('seen'+(mode==='lyric'?'L':''),[]),k=s=>{const i=seen.indexOf(s.id);return i<0?-1:i};
  const sorted=mix(a).sort((x,y)=>k(x)-k(y));return a.length<ROUND?sorted.concat(mix(songs.filter(s=>inEra(s)&&!a.includes(s)))):sorted}
-function home(){clearInterval(timer);clearTimeout(watch);if(player&&ready)player.pauseVideo();state='home';app.classList.remove('open');cover.hidden=false;st.mood='idle';theme();view('home');
+function home(){halt();if(player&&ready)player.pauseVideo();state='home';app.classList.remove('open');cover.hidden=false;st.mood='idle';theme();view('home');
  const g=el('div',null,'eras');ERAS.forEach(([k,t])=>{const b=btn(t,()=>{era=k;save('era',k);beep([[660,.06]]);home()}),i=new Image;i.src=icon(k);i.alt='';b.firstChild.prepend(i);b.setAttribute('aria-pressed',k===era);g.append(b)});
  const l=el('div',null,'lv');LV.forEach(([k,t])=>{const b=btn(t,()=>{lv=k;save('lv',k);beep([[k===3?220:520,.08]]);home()});b.dataset.k=k;b.setAttribute('aria-pressed',k===lv);l.append(b)});
- const best=load('best',{})[era+lv],go=btn(ready?'開始':failed?'連不上 YouTube':'準備中…',()=>{beep([[523,.07],[659,.07],[784,.12]]);begin()},'go');go.disabled=!ready;
- panel.replaceChildren(g,l,el('p',LV[lv-1][2]+(best!=null?`\u3000最佳 ${best} 分`:''),'tip'),go)}
+ const m=el('div',null,'two');MODES.forEach(([k,t])=>{const b=btn(t,()=>{mode=k;save('mode',k);beep([[590,.07]]);home()},'mode');b.setAttribute('aria-pressed',k===mode);m.append(b)});
+ const best=load('best5',{})[mode+era+lv],go=btn(ready?'開始':failed?'連不上 YouTube':'準備中…',()=>{beep([[523,.07],[659,.07],[784,.12]]);begin()},'go');go.disabled=!ready;
+ panel.replaceChildren(m,g,l,el('p',TIPS[mode][lv-1]+(best!=null?`\u3000最佳 ${best} 分`:''),'tip'),go)}
 function begin(){const p=pool();queue=p.slice(0,ROUND);spare=p.slice(ROUND);n=0;score=0;log=[];unlocked?ask():unlock()}
 // iPhone 規定第一次出聲要直接點在影片上，點過一次後同一個播放器就能由按鈕控制
 function unlock(){state='unlock';view('play');app.classList.add('open');cover.hidden=true;ring(0);const w=spare[0]||mix(songs.filter(s=>!queue.includes(s)))[0];player.cueVideoById({videoId:w.id,startSeconds:w.start});
  panel.replaceChildren(card(el('h2','先點一下上面的播放鍵'),el('p','iPhone 要這樣開啟聲音，只要一次。聽到聲音就會自動開始。')));clearInterval(timer);
  timer=setInterval(()=>{if(state==='unlock'&&player.getPlayerState()===1&&player.getCurrentTime()-w.start>.4){clearInterval(timer);player.pauseVideo();unlocked=true;ask()}},100)}
-function ask(){cur=queue[n];state='ready';app.classList.remove('open');cover.hidden=false;st.mood='idle';ring(0);view('play');player.cueVideoById({videoId:cur.id,startSeconds:cur.start});
- panel.replaceChildren(card(el('h2',`第 ${n+1} 題`),el('p','只播一次，播完才出現選項')),btn('▶ 播放三秒前奏',play,'go'))}
-function play(){state='playing';panel.replaceChildren(card(el('h2','仔細聽…')));player.unMute();player.setVolume(100);player.seekTo(cur.start,true);player.playVideo();let on=false;
- clearInterval(timer);clearTimeout(watch);watch=setTimeout(()=>state==='playing'&&!on&&stuck(),12000);
- // 以影片實際播放位置計時，緩衝時間不會吃掉三秒
- timer=setInterval(()=>{const t=player.getCurrentTime()-cur.start;if(player.getPlayerState()===1&&t>=0){on=true;st.mood='sing';ring(Math.min(t/CLIP,1))}if(t>=CLIP){stop();choose()}},40)}
-function stop(){clearInterval(timer);clearTimeout(watch);player.pauseVideo();st.mood='idle'}
-function stuck(){stop();state='ready';const g=el('div',null,'two');g.append(btn('再試一次',()=>{if(IOS){unlocked=false;unlock()}else play()},'go'),btn('換一首',swap));panel.replaceChildren(card(el('h2','這首播不出來'),el('p','可能是網路較慢，或 YouTube 正在播廣告')),g)}
+// 先靜音把歌載好、停回起點，按下播放才不會有讀取延遲
+function ask(){halt();cur=queue[n];pts=1;from=mode==='lyric'?Math.round(cur.dur*.3):cur.start;prep()}
+function halt(){clearInterval(timer);clearInterval(tick);clearTimeout(watch);if(player&&ready)player.pauseVideo()}
+function prep(){state='loading';app.classList.remove('open');cover.hidden=false;st.mood='idle';ring(0);view('play');
+ const name=mode==='lyric'&&lv<3,go=btn('載入歌曲中…',()=>clip(from,from+CLIP,mode==='lyric'?sing:choose),'go');go.disabled=true;
+ panel.replaceChildren(card(el('h2',name?cur.title:`第 ${n+1} 題`),el('p',name?`${cur.artist}\u3000第 ${n+1} 題`:mode==='lyric'?'聽五秒，接著唱下一句':'聽五秒，猜猜是哪首歌')),go);
+ const c=cur,a=from,t0=Date.now();let last=null;player.mute();player.loadVideoById({videoId:c.id,startSeconds:a});
+ timer=setInterval(()=>{if(cur!==c||state!=='loading')return clearInterval(timer);const t=player.getCurrentTime(),moving=player.getPlayerState()===1&&last!==null&&t>last&&t>=a+.25&&t<a+30;last=t;
+  if(moving||Date.now()-t0>12000){clearInterval(timer);player.pauseVideo();player.seekTo(a,true);setTimeout(()=>{if(cur!==c||state!=='loading')return;state='ready';go.disabled=false;go.firstChild.textContent='▶ 播放五秒'},moving?250:0)}},60)}
+// 播放 a 到 b 秒。影片位置和實際經過時間都到了才停，確保真的聽滿
+function clip(a,b,done,keep){const prev=state;state='playing';if(!keep)panel.replaceChildren(card(el('h2','仔細聽…')));player.unMute();player.setVolume(100);if(Math.abs(player.getCurrentTime()-a)>.5)player.seekTo(a,true);player.playVideo();
+ let t1=0,last=null;const len=b-a;clearInterval(timer);clearTimeout(watch);watch=setTimeout(()=>state==='playing'&&!t1&&stuck(),12000);
+ timer=setInterval(()=>{const t=player.getCurrentTime(),on=player.getPlayerState()===1;if(on&&!t1&&last!==null&&t>last&&t>=a-.5&&t<b+1){t1=Date.now();st.mood='sing'}last=t;if(!t1)return;
+  const w=(Date.now()-t1)/1000;ring(Math.max(0,Math.min((t-a)/len,w/len,1)));if(t>=b&&w>=len+.2){clearInterval(timer);clearTimeout(watch);player.pauseVideo();st.mood='idle';state=prev;done()}},40)}
+function stop(){halt();st.mood='idle'}
+function stuck(){stop();state='stuck';const g=el('div',null,'two');g.append(btn('再試一次',()=>{if(IOS){unlocked=false;unlock()}else prep()},'go'),btn('換一首',swap));panel.replaceChildren(card(el('h2','這首播不出來'),el('p','可能是網路較慢，或 YouTube 正在播廣告')),g)}
+// 提示：接著多聽兩秒，這題最多得 0.5 分
+function hintBtn(before,after){const b=btn(`再聽 ${HINT} 秒，答對得 0.5 分`,()=>{pts=.5;b.remove();before&&before();clip(from+CLIP,from+CLIP+HINT,()=>after&&after(),true)},'hint');return b}
 function swap(){if(spare.length){queue[n]=spare.shift();ask()}else{queue.splice(n,1);n<queue.length?ask():finish()}}
 function options(){const want=lv===3?5:3,out=[],add=a=>{for(const s of a)if(out.length<want&&s.title!==cur.title&&!out.some(o=>o.title===s.title))out.push(s)};
  const sameArtist=mix(songs.filter(s=>s.artist===cur.artist));if(lv>1)add(sameArtist.slice(0,lv===3?5:4));
  add(mix(songs.filter(s=>s.era===cur.era&&(lv>1||s.lv===1))));add(mix(songs));return mix([cur,...out])}
 function choose(){state='choose';ring(1);const g=el('div',null,'opts');
- options().forEach(s=>{const b=btn(s.title,()=>answer(s,g,b),s.title.length>6?'long':'');b.dataset.t=s.title;g.append(b)});panel.replaceChildren(g);
- if(lv===3){const t0=Date.now();timer=setInterval(()=>{const p=1-(Date.now()-t0)/1000/LIMIT;ring(Math.max(p,0),p<.4);if(p<=0){clearInterval(timer);answer(null,g,null)}},80)}}
-function answer(s,g,b){if(state!=='choose')return;state='done';clearInterval(timer);const ok=!!s&&s.title===cur.title;if(ok)score++;log.push([cur,ok]);save('seen',[...load('seen',[]).filter(i=>i!==cur.id),cur.id].slice(-400));
- st.mood=ok?'happy':'sad';ok?(beep([[784,.08],[988,.08],[1319,.16]]),confetti()):beep([[311,.14],[233,.24]],'sawtooth');view('play');
+ options().forEach(s=>{const b=btn(s.title,()=>answer(s,g,b),s.title.length>6?'long':'');b.dataset.t=s.title;g.append(b)});
+ let left=LIMIT*1000;const run=()=>{if(lv!==3)return;let t0=Date.now();clearInterval(tick);tick=setInterval(()=>{const d=Date.now();left-=d-t0;t0=d;const p=left/1000/LIMIT;ring(Math.max(p,0),p<.4);if(p<=0){clearInterval(tick);answer(null,g,null)}},80)};
+ const lock=x=>[...g.children].forEach(b=>b.disabled=x);
+ panel.replaceChildren(g,hintBtn(()=>{clearInterval(tick);lock(true)},()=>{state='choose';lock(false);ring(1);run()}));run()}
+function record(got){score+=got;log.push([cur,got]);const k='seen'+(mode==='lyric'?'L':'');save(k,[...load(k,[]).filter(i=>i!==cur.id),cur.id].slice(-400));st.mood=got?'happy':'sad';got?(beep([[784,.08],[988,.08],[1319,.16]]),confetti()):beep([[311,.14],[233,.24]],'sawtooth')}
+function answer(s,g,b){if(state!=='choose')return;halt();state='done';const ok=!!s&&s.title===cur.title;record(ok?pts:0);view('play');g.nextSibling?.remove();
  [...g.children].forEach(x=>{x.disabled=true;x.classList.add(x.dataset.t===cur.title?'ok':x===b?'no':'dim')});
- const c=cur;setTimeout(()=>{if(state!=='done'||cur!==c)return;const last=n+1===queue.length,d=el('div',null,'two');
-  d.append(btn('聽整首',()=>{cover.hidden=true;app.classList.add('open');player.playVideo();d.firstChild.remove();d.style.gridTemplateColumns='1fr'}),btn(last?'看成績':'下一題',()=>{player.pauseVideo();n++;last?finish():ask()},'go'));
-  panel.replaceChildren(card(el('h2',ok?'答對了！':s?'答錯了':'時間到'),el('div',c.title,'song'),el('p',`${c.artist}\u3000${ERANAME[c.era]}`)),d)},ok?900:1300)}
-function finish(){state='end';app.classList.remove('open');cover.hidden=false;ring(0);view('play');const t=log.length,r=t?score/t:0,gr=r===1?'S':r>=.8?'A':r>=.6?'B':r>=.4?'C':'D';
+ const c=cur;setTimeout(()=>{if(state==='done'&&cur===c)result(ok?(pts<1?'答對了！+0.5':'答對了！'):s?'答錯了':'時間到')},ok?900:1300)}
+// 接歌詞：停在一句中間，自己唱下去，再播後面對答案
+function sing(){state='sing';const t=el('div',null,'two');
+ t.append(btn('換一段',()=>{from=from+14<cur.dur-25?from+14:Math.round(cur.dur*.2);pts=1;prep()}),btn('對答案',reveal,'go'));
+ const c=card(el('h2','換你接下去唱！'),el('p','唱完按「對答案」，聽原唱怎麼唱')),hb=pts===1?hintBtn(()=>t.hidden=true,()=>{state='sing';t.hidden=false}):null;panel.replaceChildren(...[c,t,hb].filter(Boolean))}
+function reveal(){const a=from+CLIP+(pts<1?HINT:0);app.classList.add('open');cover.hidden=true;panel.replaceChildren(card(el('h2','原唱是這樣…')));
+ clip(a,a+REVEAL,()=>{state='judge';const g=el('div',null,'two'),j=v=>()=>{if(state!=='judge')return;state='done';record(v?pts:0);app.classList.remove('open');cover.hidden=false;view('play');result(v?(pts<1?'接對了！+0.5':'接對了！'):'沒接到')};g.append(btn('沒接到',j(0)),btn('接對了',j(1),'go'));
+  panel.replaceChildren(card(el('h2','你接對了嗎？')),g,btn('再聽一次答案',reveal,'hint'))},true)}
+function result(msg){const c=cur,last=n+1===queue.length,d=el('div',null,'two');
+ d.append(btn('聽整首',()=>{cover.hidden=true;app.classList.add('open');player.unMute();player.playVideo();d.firstChild.remove();d.style.gridTemplateColumns='1fr'}),btn(last?'看成績':'下一題',()=>{n++;last?finish():ask()},'go'));
+ panel.replaceChildren(card(el('h2',msg),el('div',c.title,'song'),el('p',`${c.artist}\u3000${ERANAME[c.era]}`)),d)}
+function finish(){halt();state='end';app.classList.remove('open');cover.hidden=false;ring(0);view('play');const t=log.length,r=t?score/t:0,gr=r===1?'S':r>=.8?'A':r>=.6?'B':r>=.4?'C':'D';
  st.mood=r>=.6?'happy':'sad';if(r>=.6){confetti(110);beep([[523,.1],[659,.1],[784,.1],[1047,.25]])}
- const best=load('best',{}),k=era+lv,rec=score>(best[k]??-1);if(rec){best[k]=score;save('best',best)}
- const h=el('div',null,'grade'),x=el('div');x.append(el('h2',`答對 ${score} / ${t} 題`),el('p',`${ERAS.find(e=>e[0]===era)[1]}・${LV[lv-1][1]}`));if(rec&&score)x.append(el('p','新紀錄！'));h.append(el('b',gr),x);
- const u=el('ul');u.id='review';log.forEach(([s,ok])=>{const l=el('li');l.append(el('i',null,ok?'':'x'),el('span',s.title),el('small',s.artist));u.append(l)});
+ const best=load('best5',{}),k=mode+era+lv,rec=score>(best[k]??-1);if(rec){best[k]=score;save('best5',best)}
+ const h=el('div',null,'grade'),x=el('div');x.append(el('h2',`${score} / ${t} 分`),el('p',`${ERAS.find(e=>e[0]===era)[1]}・${LV[lv-1][1]}・${mode==='lyric'?'接歌詞':'猜歌名'}`));if(rec&&score)x.append(el('p','新紀錄！'));h.append(el('b',gr),x);
+ const u=el('ul');u.id='review';log.forEach(([s,ok])=>{const l=el('li');l.append(el('i',null,ok===1?'':ok?'hf':'x'),el('span',s.title),el('small',s.artist));u.append(l)});
  const d=el('div',null,'two');d.append(btn('回首頁',home),btn('再玩一次',begin,'go'));panel.replaceChildren(card(h,u),d)}
 $('quit').onclick=home;
-window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('player',{width:'100%',height:'100%',playerVars:{controls:1,rel:0,playsinline:1,origin:location.origin},events:{onReady(){ready=true;if(state==='home')home()},onError(){if(state==='unlock'){spare.push(spare.shift());unlock()}else if(state==='playing'||state==='ready'){stop();swap()}}}})};
+window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('player',{width:'100%',height:'100%',playerVars:{controls:1,rel:0,playsinline:1,origin:location.origin},events:{onReady(){ready=true;if(state==='home')home()},onError(){if(state==='unlock'){spare.push(spare.shift());unlock()}else if(['loading','playing','ready','sing'].includes(state)){stop();swap()}}}})};
 home();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{drawScene($('scene'),era);view(state==='home'?'home':'play')},150)});
 const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{failed=true;home()};document.body.append(s);
 }</script></body></html>

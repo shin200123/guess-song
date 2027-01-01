@@ -67,7 +67,7 @@ h1{margin:0;text-align:center;font-weight:400;font-size:55px;line-height:1;lette
 <div class="tv px"><div class="px"><div class="deck" id="deck"><div id="player"></div><canvas id="cover" aria-hidden="true"></canvas></div><div id="bar"></div></div></div>
 <section id="panel" aria-live="polite"></section>
 </main><canvas id="fx" aria-hidden="true"></canvas>
-<script src="songs.js?v=1798816015"></script><script src="art.js?v=1798816015"></script>
+<script src="songs.js?v=1798816745"></script><script src="art.js?v=1798816745"></script>
 <script>{
 const CLIP=5,HINT=2,REVEAL=7,ROUND=10,LIMIT=8;
 const ERAS=[['all','全部年代'],['90','90 年代'],['00','2000'],['10','2010'],['20','2020']];
@@ -146,8 +146,8 @@ function answer(s,g,b){if(state!=='choose')return;halt();state='done';const ok=!
 function parts(){const a=from+CLIP,lo=Math.round(cur.dur*.14),hi=Math.round(cur.dur*.82),out=[a];
  for(const gap of [9,6]){for(let i=0;i<400&&out.length<(lv===3?6:4);i++){const t=lo+Math.random()*(hi-lo);if(out.every(x=>Math.abs(x-t)>=gap)&&Math.abs(t-from)>=gap)out.push(Math.round(t*10)/10)}}
  return mix(out)}
-function sing(){state='sing';app.classList.add('lyr');view('play');let pick=null,busy=false;const g=el('div',null,'opts'),t=el('div',null,'two'),tip=el('p','點一下試聽，選出緊接著的下一句','tip');
- const bs=parts().map((a,i)=>{const b=btn('▶ '+'ABCDEF'[i],()=>{if(state==='done')return;pick=b;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));ok.disabled=false;ok.firstChild.textContent='就選 '+'ABCDEF'[i];state='sing';clip(a,a+4,()=>{},true)});b.setAttribute('aria-pressed',false);b.at=a;g.append(b);return b});if(bs.length>4)g.classList.add('six');
+function sing(){state='sing';app.classList.add('lyr');view('play');let pick=null,busy=false;const g=el('div',null,'opts'),t=el('div',null,'two'),tip=el('p','每個選項是一段歌聲，選出下一句','tip');
+ const bs=parts().map((a,i)=>{const b=btn('▶ 聽 '+'ABCDEF'[i],()=>{if(state==='done')return;pick=b;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));ok.disabled=false;ok.firstChild.textContent='就選 '+'ABCDEF'[i];state='sing';clip(a,a+4,()=>{},true)});b.setAttribute('aria-pressed',false);b.at=a;g.append(b);return b});if(bs.length>4)g.classList.add('six');
  const ok=btn('先選一段',()=>{if(!pick||state==='done')return;halt();state='done';const y=pick.at===from+CLIP;record(y?pts:0);view('play');t.remove();ok.remove();
   bs.forEach(x=>{x.disabled=true;x.removeAttribute('aria-pressed');x.classList.add(x.at===from+CLIP?'ok':x===pick?'no':'dim')});const c=cur;setTimeout(()=>{if(state==='done'&&cur===c)result(y?(pts<1?'接對了！+0.5':'接對了！'):'接錯了')},y?900:1300)},'go');ok.disabled=true;
  t.append(btn('換一段',()=>{halt();from=from+14<cur.dur-35?from+14:Math.round(cur.dur*.2);pts=1;prep()}),btn('重聽題目',()=>{state='sing';clip(from,from+CLIP,()=>{},true)}));
@@ -164,6 +164,9 @@ function finish(){halt();state='end';app.classList.remove('open');cover.hidden=f
  const d=el('div',null,'two');d.append(btn('回首頁',home),btn('再玩一次',begin,'go'));panel.replaceChildren(card(h,u),d)}
 $('quit').onclick=home;
 window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('player',{width:'100%',height:'100%',playerVars:{controls:1,rel:0,playsinline:1,origin:location.origin},events:{onReady(){ready=true;if(state==='home')home()},onError(){if(state==='unlock'){spare.push(spare.shift());unlock()}else if(['loading','playing','ready','sing'].includes(state)){stop();swap()}}}})};
+// 手機常留著舊畫面：開啟或切回首頁時比對版本，有新版就自動換上
+const VER='1798816745';const fresh=()=>{if(state!=='home'||document.hidden)return;fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const v=t.match(/const VER='(\d+)'/)?.[1];if(v&&+v>+VER&&state==='home'&&!location.search.includes(v))location.replace('?v='+v)}).catch(()=>{})};
+fresh();document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',e=>e.persisted&&fresh());
 if(!ERAS.some(e=>e[0]===era))era='all';home();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{drawScene($('scene'),era);view(state==='home'?'home':'play')},150)});
 const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{failed=true;home()};document.body.append(s);
 }</script></body></html>

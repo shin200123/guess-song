@@ -47,6 +47,7 @@ h1{margin:0;text-align:center;font-weight:400;font-size:55px;line-height:1;lette
 .pips{flex:1;display:flex;gap:3px;background:var(--ink);padding:5px}.pips i{flex:1;height:18px;background:#54407e}.pips .y{background:#5fe8b0;box-shadow:inset 0 4px #c8ffe2}.pips .n{background:#ff5f6f;box-shadow:inset 0 4px #ffb3ba}.pips .h{background:#ffd84a;box-shadow:inset 0 4px #fff3b0}.pips .c{background:#fff;animation:bk 1s steps(2) infinite}@keyframes bk{50%{opacity:.35}}
 #pts{flex:none;background:var(--ink);color:var(--yel);padding:4px 10px;font-size:22px;line-height:28px}
 .hint{min-height:50px;--b:#d9f4ff;--bl:#fff;--bd:#8cc9e6}.hint>span{min-height:42px;font-size:18px}
+.wide{grid-column:1/-1}.lyr .deck{height:136px;min-height:0}.lyr .opts.six{grid-template-columns:repeat(3,minmax(0,1fr))}.lyr .opts [aria-pressed=true]{--b:var(--main);--bl:var(--lite);--bd:var(--dark);color:#fff}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.opts .btn{min-height:62px}.opts .btn>span{min-height:54px;line-height:1.15;overflow-wrap:anywhere}.opts .long{font-size:17px}
 .ok{--b:#5fe8b0;--bl:#c8ffe2;--bd:#22a579;animation:pop .32s steps(4)}@keyframes pop{50%{transform:scale(1.07)}}.no{--b:#ff8c98;--bl:#ffc9cf;--bd:#c93f58;animation:shk .3s steps(5)}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.dim{--b:#cfc6dd;--bl:#ddd6e8;--bd:#aa9fc0;color:#7b6c98}
 .end .deck{height:130px;min-height:0}.end #bar{display:none}#panel{display:grid;gap:10px}h2{margin:0;font-weight:400;font-size:26px;line-height:1.2;text-align:center}.card p{margin:4px 0 0;text-align:center;font-size:18px}
@@ -72,7 +73,7 @@ const CLIP=5,HINT=2,REVEAL=7,ROUND=10,LIMIT=8;
 const ERAS=[['all','全部年代'],['90','90 年代'],['00','2000'],['10','2010'],['20','2020']];
 const LV=[[1,'簡單'],[2,'困難'],[3,'魔王']];
 const MODES=[['name','猜歌名'],['lyric','接歌詞']];
-const TIPS={name:['大家都會唱的歌，四選一','進階歌單，選項常是同一位歌手','進階歌單，六選一，限時 8 秒'],lyric:['熟悉的歌，會先告訴你歌名','進階歌單，會先告訴你歌名','進階歌單，不告訴你歌名']};
+const TIPS={name:['大家都會唱的歌，四選一','進階歌單，選項常是同一位歌手','進階歌單，六選一，限時 8 秒'],lyric:['熟悉的歌，從四段歌聲選下一句','進階歌單，四段選一段','進階歌單，不說歌名，六段選一段']};
 const ERANAME={90:'1990 年代','00':'2000 年代',10:'2010 年代',20:'2020 年代'};
 const $=i=>document.getElementById(i),panel=$('panel'),app=$('app'),deck=$('deck'),cover=$('cover');
 const songs=SONGS.map(([era,title,artist,year,id,start,lv,dur])=>({era,title,artist,year,id,start,lv,dur}));
@@ -99,7 +100,7 @@ function confetti(k=60){if(matchMedia('(prefers-reduced-motion:reduce)').matches
 const inEra=s=>era==='all'||s.era===era;
 function pool(){const a=songs.filter(s=>inEra(s)&&s.lv===(lv===1?1:2)),seen=load('seen'+(mode==='lyric'?'L':''),[]),k=s=>{const i=seen.indexOf(s.id);return i<0?-1:i};
  const sorted=mix(a).sort((x,y)=>k(x)-k(y));return a.length<ROUND?sorted.concat(mix(songs.filter(s=>inEra(s)&&!a.includes(s)))):sorted}
-function home(){halt();if(player&&ready)player.pauseVideo();state='home';app.classList.remove('open');cover.hidden=false;st.mood='idle';theme();view('home');
+function home(){halt();if(player&&ready)player.pauseVideo();state='home';app.classList.remove('open','lyr');cover.hidden=false;st.mood='idle';theme();view('home');
  const g=el('div',null,'eras');ERAS.forEach(([k,t])=>{const b=btn(t,()=>{era=k;save('era',k);beep([[660,.06]]);home()}),i=new Image;i.src=icon(k);i.alt='';b.firstChild.prepend(i);b.setAttribute('aria-pressed',k===era);g.append(b)});
  const l=el('div',null,'lv');LV.forEach(([k,t])=>{const b=btn(t,()=>{lv=k;save('lv',k);beep([[k===3?220:520,.08]]);home()});b.dataset.k=k;b.setAttribute('aria-pressed',k===lv);l.append(b)});
  const m=el('div',null,'two');MODES.forEach(([k,t])=>{const b=btn(t,()=>{mode=k;save('mode',k);beep([[590,.07]]);home()},'mode');b.setAttribute('aria-pressed',k===mode);m.append(b)});
@@ -113,9 +114,9 @@ function unlock(){state='unlock';view('play');app.classList.add('open');cover.hi
 // 先靜音把歌載好、停回起點，按下播放才不會有讀取延遲
 function ask(){halt();cur=queue[n];pts=1;from=mode==='lyric'?Math.round(cur.dur*.3):cur.start;prep()}
 function halt(){clearInterval(timer);clearInterval(tick);clearTimeout(watch);if(player&&ready)player.pauseVideo()}
-function prep(){state='loading';app.classList.remove('open');cover.hidden=false;st.mood='idle';ring(0);view('play');
+function prep(){state='loading';app.classList.remove('open','lyr');cover.hidden=false;st.mood='idle';ring(0);view('play');
  const name=mode==='lyric'&&lv<3,go=btn('載入歌曲中…',()=>clip(from,from+CLIP,mode==='lyric'?sing:choose),'go');go.disabled=true;
- panel.replaceChildren(card(el('h2',name?cur.title:`第 ${n+1} 題`),el('p',name?`${cur.artist}\u3000第 ${n+1} 題`:mode==='lyric'?'聽五秒，接著唱下一句':'聽五秒，猜猜是哪首歌')),go);
+ panel.replaceChildren(card(el('h2',name?cur.title:`第 ${n+1} 題`),el('p',name?`${cur.artist}\u3000第 ${n+1} 題`:mode==='lyric'?'聽五秒，選出緊接著的下一句':'聽五秒，猜猜是哪首歌')),go);
  const c=cur,a=from,t0=Date.now();let last=null;player.mute();player.loadVideoById({videoId:c.id,startSeconds:a});
  timer=setInterval(()=>{if(cur!==c||state!=='loading')return clearInterval(timer);const t=player.getCurrentTime(),moving=player.getPlayerState()===1&&last!==null&&t>last&&t>=a+.25&&t<a+30;last=t;
   if(moving||Date.now()-t0>12000){clearInterval(timer);player.pauseVideo();player.seekTo(a,true);setTimeout(()=>{if(cur!==c||state!=='loading')return;state='ready';go.disabled=false;go.firstChild.textContent='▶ 播放五秒'},moving?250:0)}},60)}
@@ -141,16 +142,20 @@ function record(got){score+=got;log.push([cur,got]);const k='seen'+(mode==='lyri
 function answer(s,g,b){if(state!=='choose')return;halt();state='done';const ok=!!s&&s.title===cur.title;record(ok?pts:0);view('play');g.nextSibling?.remove();
  [...g.children].forEach(x=>{x.disabled=true;x.classList.add(x.dataset.t===cur.title?'ok':x===b?'no':'dim')});
  const c=cur;setTimeout(()=>{if(state==='done'&&cur===c)result(ok?(pts<1?'答對了！+0.5':'答對了！'):s?'答錯了':'時間到')},ok?900:1300)}
-// 接歌詞：停在一句中間，自己唱下去，再播後面對答案
-function sing(){state='sing';const t=el('div',null,'two');
- t.append(btn('換一段',()=>{from=from+14<cur.dur-25?from+14:Math.round(cur.dur*.2);pts=1;prep()}),btn('對答案',reveal,'go'));
- const c=card(el('h2','換你接下去唱！'),el('p','唱完按「對答案」，聽原唱怎麼唱')),hb=pts===1?hintBtn(()=>t.hidden=true,()=>{state='sing';t.hidden=false}):null;panel.replaceChildren(...[c,t,hb].filter(Boolean))}
-function reveal(){const a=from+CLIP+(pts<1?HINT:0);app.classList.add('open');cover.hidden=true;panel.replaceChildren(card(el('h2','原唱是這樣…')));
- clip(a,a+REVEAL,()=>{state='judge';const g=el('div',null,'two'),j=v=>()=>{if(state!=='judge')return;state='done';record(v?pts:0);app.classList.remove('open');cover.hidden=false;view('play');result(v?(pts<1?'接對了！+0.5':'接對了！'):'沒接到')};g.append(btn('沒接到',j(0)),btn('接對了',j(1),'go'));
-  panel.replaceChildren(card(el('h2','你接對了嗎？')),g,btn('再聽一次答案',reveal,'hint'))},true)}
-function result(msg){const c=cur,last=n+1===queue.length,d=el('div',null,'two');
- d.append(btn('聽整首',()=>{cover.hidden=true;app.classList.add('open');player.unMute();player.playVideo();d.firstChild.remove();d.style.gridTemplateColumns='1fr'}),btn(last?'看成績':'下一題',()=>{n++;last?finish():ask()},'go'));
- panel.replaceChildren(card(el('h2',msg),el('div',c.title,'song'),el('p',`${c.artist}\u3000${ERANAME[c.era]}`)),d)}
+// 接歌詞：選項是同一首歌裡的幾段歌聲，只有一段緊接在題目後面
+function parts(){const a=from+CLIP,lo=Math.round(cur.dur*.14),hi=Math.round(cur.dur*.82),out=[a];
+ for(const gap of [9,6]){for(let i=0;i<400&&out.length<(lv===3?6:4);i++){const t=lo+Math.random()*(hi-lo);if(out.every(x=>Math.abs(x-t)>=gap)&&Math.abs(t-from)>=gap)out.push(Math.round(t*10)/10)}}
+ return mix(out)}
+function sing(){state='sing';app.classList.add('lyr');view('play');let pick=null,busy=false;const g=el('div',null,'opts'),t=el('div',null,'two'),tip=el('p','點一下試聽，選出緊接著的下一句','tip');
+ const bs=parts().map((a,i)=>{const b=btn('▶ '+'ABCDEF'[i],()=>{if(state==='done')return;pick=b;bs.forEach(x=>x.setAttribute('aria-pressed',x===b));ok.disabled=false;ok.firstChild.textContent='就選 '+'ABCDEF'[i];state='sing';clip(a,a+4,()=>{},true)});b.setAttribute('aria-pressed',false);b.at=a;g.append(b);return b});if(bs.length>4)g.classList.add('six');
+ const ok=btn('先選一段',()=>{if(!pick||state==='done')return;halt();state='done';const y=pick.at===from+CLIP;record(y?pts:0);view('play');t.remove();ok.remove();
+  bs.forEach(x=>{x.disabled=true;x.removeAttribute('aria-pressed');x.classList.add(x.at===from+CLIP?'ok':x===pick?'no':'dim')});const c=cur;setTimeout(()=>{if(state==='done'&&cur===c)result(y?(pts<1?'接對了！+0.5':'接對了！'):'接錯了')},y?900:1300)},'go');ok.disabled=true;
+ t.append(btn('換一段',()=>{halt();from=from+14<cur.dur-35?from+14:Math.round(cur.dur*.2);pts=1;prep()}),btn('重聽題目',()=>{state='sing';clip(from,from+CLIP,()=>{},true)}));
+ if(pts===1){const hb=btn('多聽前 2 秒，得 0.5 分',()=>{pts=.5;hb.remove();state='sing';clip(Math.max(0,from-HINT),from+CLIP,()=>{},true)},'hint');hb.classList.add('wide');t.append(hb)}
+ panel.replaceChildren(tip,g,t,ok)}
+function result(msg){const c=cur,last=n+1===queue.length,d=el('div',null,'two');app.classList.remove('lyr');view('play');const join=mode==='lyric'&&btn('連起來聽一次',()=>clip(from,from+CLIP+REVEAL,()=>{},true),'hint');
+ d.append(btn('聽整首',()=>{halt();state='done';if(join)join.remove();cover.hidden=true;app.classList.add('open');player.unMute();player.playVideo();d.firstChild.remove();d.style.gridTemplateColumns='1fr'}),btn(last?'看成績':'下一題',()=>{halt();n++;last?finish():ask()},'go'));
+ panel.replaceChildren(card(el('h2',msg),el('div',c.title,'song'),el('p',`${c.artist}\u3000${ERANAME[c.era]}`)),d,...(join?[join]:[]))}
 function finish(){halt();state='end';app.classList.remove('open');cover.hidden=false;ring(0);view('play');const t=log.length,r=t?score/t:0,gr=r===1?'S':r>=.8?'A':r>=.6?'B':r>=.4?'C':'D';
  st.mood=r>=.6?'happy':'sad';if(r>=.6){confetti(110);beep([[523,.1],[659,.1],[784,.1],[1047,.25]])}
  const best=load('best5',{}),k=mode+era+lv,rec=score>(best[k]??-1);if(rec){best[k]=score;save('best5',best)}

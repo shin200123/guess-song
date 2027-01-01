@@ -23,7 +23,7 @@ h1{margin:0;text-align:center;font-weight:400;font-size:55px;line-height:1;lette
 .px{--c:12px;clip-path:polygon(0 8px,4px 8px,4px 4px,8px 4px,8px 0,calc(100% - 8px) 0,calc(100% - 8px) 4px,calc(100% - 4px) 4px,calc(100% - 4px) 8px,100% 8px,100% calc(100% - 8px),calc(100% - 4px) calc(100% - 8px),calc(100% - 4px) calc(100% - 4px),calc(100% - 8px) calc(100% - 4px),calc(100% - 8px) 100%,8px 100%,8px calc(100% - 4px),4px calc(100% - 4px),4px calc(100% - 8px),0 calc(100% - 8px))}
 .tv{background:var(--ink);padding:4px}
 .tv>div{background:var(--main);padding:10px 10px 8px;box-shadow:inset 0 4px var(--lite),inset 0 -6px var(--dark)}
-.deck{position:relative;overflow:hidden;background:#241447;border:4px solid var(--ink);height:130px}
+.deck{position:relative;overflow:hidden;background:#241447;border:4px solid var(--ink);height:154px}
 .play .deck{height:min(236px,36vh);min-height:208px}
 #player,.deck iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 #cover{position:absolute;inset:0;width:100%;height:100%}#cover[hidden]{display:none}
@@ -37,7 +37,7 @@ h1{margin:0;text-align:center;font-weight:400;font-size:55px;line-height:1;lette
 .go{--b:#ffd84a;--bl:#fff3b0;--bd:#ef9a24;font-size:26px}
 .eras{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .eras .btn{font-size:17px;min-height:78px;padding:4px}.eras .btn>span{flex-direction:column;gap:4px;min-height:70px;padding:6px 2px 8px;line-height:1.1}
-.eras .btn:first-child{grid-column:span 2}.eras img{width:36px;height:32px}
+.eras .btn:first-child{grid-column:1/-1;min-height:54px}.eras .btn:first-child>span{flex-direction:row;gap:10px;min-height:46px;font-size:22px}.eras img{width:36px;height:32px}
 .eras [aria-pressed=true]{--b:var(--main);--bl:var(--lite);--bd:var(--dark);color:#fff}
 .lv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.lv .btn{min-height:50px}.lv .btn>span{min-height:42px}
 .lv [aria-pressed=true]{--b:#5fe8b0;--bl:#c8ffe2;--bd:#22a579}.lv [data-k="3"][aria-pressed=true]{--b:#ff5f6f;--bl:#ffb3ba;--bd:#b32342;color:#fff}
@@ -69,11 +69,11 @@ h1{margin:0;text-align:center;font-weight:400;font-size:55px;line-height:1;lette
 <script src="songs.js"></script><script src="art.js"></script>
 <script>{
 const CLIP=5,HINT=2,REVEAL=7,ROUND=10,LIMIT=8;
-const ERAS=[['all','全部年代'],['70','70 年代'],['80','80 年代'],['90','90 年代'],['00','2000'],['10','2010'],['20','2020']];
+const ERAS=[['all','全部年代'],['90','90 年代'],['00','2000'],['10','2010'],['20','2020']];
 const LV=[[1,'簡單'],[2,'困難'],[3,'魔王']];
 const MODES=[['name','猜歌名'],['lyric','接歌詞']];
 const TIPS={name:['大家都會唱的歌，四選一','進階歌單，選項常是同一位歌手','進階歌單，六選一，限時 8 秒'],lyric:['熟悉的歌，會先告訴你歌名','進階歌單，會先告訴你歌名','進階歌單，不告訴你歌名']};
-const ERANAME={70:'1970 年代',80:'1980 年代',90:'1990 年代','00':'2000 年代',10:'2010 年代',20:'2020 年代'};
+const ERANAME={90:'1990 年代','00':'2000 年代',10:'2010 年代',20:'2020 年代'};
 const $=i=>document.getElementById(i),panel=$('panel'),app=$('app'),deck=$('deck'),cover=$('cover');
 const songs=SONGS.map(([era,title,artist,year,id,start,lv,dur])=>({era,title,artist,year,id,start,lv,dur}));
 const load=(k,d)=>{try{return JSON.parse(localStorage.getItem('gs-'+k))??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem('gs-'+k,JSON.stringify(v))}catch{}};
@@ -159,6 +159,6 @@ function finish(){halt();state='end';app.classList.remove('open');cover.hidden=f
  const d=el('div',null,'two');d.append(btn('回首頁',home),btn('再玩一次',begin,'go'));panel.replaceChildren(card(h,u),d)}
 $('quit').onclick=home;
 window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('player',{width:'100%',height:'100%',playerVars:{controls:1,rel:0,playsinline:1,origin:location.origin},events:{onReady(){ready=true;if(state==='home')home()},onError(){if(state==='unlock'){spare.push(spare.shift());unlock()}else if(['loading','playing','ready','sing'].includes(state)){stop();swap()}}}})};
-home();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{drawScene($('scene'),era);view(state==='home'?'home':'play')},150)});
+if(!ERAS.some(e=>e[0]===era))era='all';home();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{drawScene($('scene'),era);view(state==='home'?'home':'play')},150)});
 const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{failed=true;home()};document.body.append(s);
 }</script></body></html>

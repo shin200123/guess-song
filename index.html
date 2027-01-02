@@ -67,7 +67,7 @@ h1{margin:0;text-align:center;font-weight:400;font-size:55px;line-height:1;lette
 <div class="tv px"><div class="px"><div class="deck" id="deck"><div id="player"></div><canvas id="cover" aria-hidden="true"></canvas></div><div id="bar"></div></div></div>
 <section id="panel" aria-live="polite"></section>
 </main><canvas id="fx" aria-hidden="true"></canvas>
-<script src="songs.js?v=1798901478"></script><script src="kpop.js?v=1798901478"></script><script src="art.js?v=1798901478"></script>
+<script src="songs.js?v=1798901635"></script><script src="kpop.js?v=1798901635"></script><script src="art.js?v=1798901635"></script>
 <script>{
 const CLIP=5,HINT=2,REVEAL=7,ROUND=10,LIMIT=8;
 const LANGS=[['zh','華語金曲'],['ko','K-POP']];
@@ -172,7 +172,7 @@ function finish(){halt();state='end';app.classList.remove('open');cover.hidden=f
 $('quit').onclick=home;
 window.onYouTubeIframeAPIReady=()=>{player=new YT.Player('player',{width:'100%',height:'100%',playerVars:{controls:1,rel:0,playsinline:1,origin:location.origin},events:{onReady(){ready=true;if(state==='home')home()},onError(){if(state==='unlock'){spare.push(spare.shift());unlock()}else if(['loading','playing','ready','sing'].includes(state)){stop();swap()}}}})};
 // 手機常留著舊畫面：開啟或切回首頁時比對版本，有新版就自動換上
-const VER='1798901478';const fresh=()=>{if(state!=='home'||document.hidden)return;fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const v=t.match(/const VER='(\d+)'/)?.[1];if(v&&+v>+VER&&state==='home'&&!location.search.includes(v))location.replace('?v='+v)}).catch(()=>{})};
+const VER='1798901635';const fresh=()=>{if(state!=='home'||document.hidden)return;fetch(location.pathname+'?t='+Date.now(),{cache:'no-store'}).then(r=>r.text()).then(t=>{const v=t.match(/const VER='(\d+)'/)?.[1];if(v&&+v>+VER&&state==='home'&&!location.search.includes(v))location.replace('?v='+v)}).catch(()=>{})};
 fresh();document.addEventListener('visibilitychange',fresh);addEventListener('pageshow',e=>e.persisted&&fresh());
 setLang(load('lang','zh'));home();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{drawScene($('scene'),skin());view(state==='home'?'home':'play')},150)});
 const s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';s.onerror=()=>{failed=true;home()};document.body.append(s);
